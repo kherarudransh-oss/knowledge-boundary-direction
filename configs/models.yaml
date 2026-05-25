@@ -1,0 +1,41 @@
+# Models in scope for the cross-family study.
+# All instruction-tuned, open-weight, distinct families.
+
+models:
+  mistral_7b:
+    hf_id: mistralai/Mistral-7B-Instruct-v0.3
+    family: mistral
+    size_b: 7
+
+  qwen_7b:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    family: qwen
+    size_b: 7
+
+  llama_3b:
+    hf_id: meta-llama/Llama-3.2-3B-Instruct
+    family: llama
+    size_b: 3
+
+  phi_mini:
+    hf_id: microsoft/Phi-3.5-mini-instruct
+    family: phi
+    size_b: 3.8
+
+  llama_8b:
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+    family: llama
+    size_b: 8
+
+  qwen_14b:
+    hf_id: Qwen/Qwen2.5-14B-Instruct
+    family: qwen
+    size_b: 14
+
+# Layer selection: every kth layer plus first and last.
+# Actual indices are computed from model.config.num_hidden_layers at load time.
+layer_stride: 4
+
+# Activations are extracted at the final non-padding token of the question prompt,
+# before any generation, at the residual stream output of each selected layer.
+extraction_position: last_token

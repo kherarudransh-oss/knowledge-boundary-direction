@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.DS_Store
+.env
+.venv/
+venv/
+
+# project specific
+data/raw/
+data/activations/
+results/
+*.safetensors
+*.bin
+*.pt
+
+# editor
+.vscode/
+.idea/
+*.swp

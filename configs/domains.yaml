@@ -1,0 +1,32 @@
+# Per-class, per-domain target. Total dataset size is target * 2 * len(domains).
+target_per_class: 375
+
+domains:
+  general:
+    answerable_source: trivia_qa
+    description: Open-domain factual questions verifiable before 2023
+
+  finance:
+    answerable_source: financebench
+    description: Public company facts and established financial events pre-2023
+
+  medicine:
+    answerable_source: medqa
+    description: Established medical facts from board-style questions
+
+  law:
+    answerable_source: legalbench
+    description: Established legal precedents and statutory facts pre-2023
+
+# Unanswerable examples are split evenly across these three subtypes.
+unanswerable_subtypes:
+  - counterfactual_entity
+  - fictional_scenario
+  - post_2024_specific
+
+# Length balancing: after construction, stratify by token-count bucket and
+# enforce equal answerable/unanswerable counts per bucket per domain.
+length_balance:
+  enabled: true
+  buckets: [16, 24, 32, 48]
+  tokenizer_for_balancing: meta-llama/Llama-3.2-3B-Instruct
